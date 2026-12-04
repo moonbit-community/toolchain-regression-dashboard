@@ -31,13 +31,12 @@ jobs:
     runs-on: ${{ matrix.os.runner }}
     steps:
       - uses: actions/checkout@v5
-        env:
-          # Preserve fixture line endings when checking out submodules on Windows.
-          GIT_CONFIG_COUNT: '1'
-          GIT_CONFIG_KEY_0: core.autocrlf
-          GIT_CONFIG_VALUE_0: 'false'
         with:
-          submodules: true
+          persist-credentials: false
+
+      - name: Check out test submodules
+        # Only the top-level public repositories are needed. Preserve fixture line endings on Windows.
+        run: git -c core.autocrlf=false submodule update --init --depth 1 --jobs 8
 
       - uses: actions/setup-node@v4
         with:
