@@ -62,3 +62,158 @@ submodules:
   mooncakes/moonbit-community/cmark.mbt:
     test:
       working_directory: cmark
+  mooncakes/moonbit-community/Algorithms-Moonbit: {}
+  mooncakes/moonbit-community/ArgParser: {}
+  mooncakes/moonbit-community/GB18030: {}
+  mooncakes/moonbit-community/ImmutableMultiset: {}
+  mooncakes/moonbit-community/IndexMap: {}
+  mooncakes/moonbit-community/IndexSet: {}
+  mooncakes/moonbit-community/MoonbitBSON: {}
+  mooncakes/moonbit-community/Multiset: {}
+  mooncakes/moonbit-community/NyaCSV: {}
+  mooncakes/moonbit-community/NyaNBT: {}
+  mooncakes/moonbit-community/NyaSearch: {}
+  mooncakes/moonbit-community/Simplex_Noise:
+    matrix:
+      exclude:
+        - backend: wasm
+        - backend: wasm-gc
+        - backend: js
+  mooncakes/moonbit-community/UnificationTable: {}
+  mooncakes/moonbit-community/XMLParser:
+    overrides:
+      - match:
+          os:
+            - linux-x64
+            - macos-arm64
+          backends:
+            - wasm
+            - wasm-gc
+            - js
+            - native
+        test:
+          shell: >-
+            if [ ! -d resource ]; then sh scripts/init.sh; fi && moon test --target {backend} && moon test --release
+            --target {backend}
+      - match:
+          os:
+            - linux-x64
+            - macos-arm64
+          backends:
+            - new-native
+        test:
+          shell: >-
+            if [ ! -d resource ]; then sh scripts/init.sh; fi && moon test --target native && moon test --release
+            --target native
+      - match:
+          os:
+            - windows-x64
+        test:
+          argv:
+            - pwsh
+            - -NoProfile
+            - -ExecutionPolicy
+            - Bypass
+            - -Command
+            - >-
+              if (-not (Test-Path resource)) { ./scripts/init.ps1 }; moon test --target {backend}; if ($LASTEXITCODE -ne
+              0) { exit $LASTEXITCODE }; moon test --release --target {backend}; exit $LASTEXITCODE
+  mooncakes/moonbit-community/bitset: {}
+  mooncakes/moonbit-community/case_conv: {}
+  mooncakes/moonbit-community/coreutils:
+    matrix:
+      exclude:
+        - os: windows-x64
+        - os: macos-arm64
+        - backend: wasm
+        - backend: wasm-gc
+        - backend: js
+    overrides:
+      - match:
+          backends:
+            - native
+            - new-native
+        test:
+          shell: >-
+            moon test --target native && for i in tests/*.sh; do echo "$i"; bash "$i" || exit; done
+  mooncakes/moonbit-community/dot: {}
+  mooncakes/moonbit-community/easing: {}
+  mooncakes/moonbit-community/either: {}
+  mooncakes/moonbit-community/elk: {}
+  mooncakes/moonbit-community/err_marker: {}
+  mooncakes/moonbit-community/find_cluster_break: {}
+  mooncakes/moonbit-community/frontmatter.mbt: {}
+  mooncakes/moonbit-community/fuzzyscore.mbt: {}
+  mooncakes/moonbit-community/hashbrown: {}
+  mooncakes/moonbit-community/http_router:
+    matrix:
+      exclude:
+        - backend: wasm
+        - backend: wasm-gc
+        - backend: js
+  mooncakes/moonbit-community/immut_BitVector: {}
+  mooncakes/moonbit-community/immut_deque: {}
+  mooncakes/moonbit-community/intmap: {}
+  mooncakes/moonbit-community/ipaddr: {}
+  mooncakes/moonbit-community/json: {}
+  mooncakes/moonbit-community/json_deriving: {}
+  mooncakes/moonbit-community/jsondiff: {}
+  mooncakes/moonbit-community/kdtree: {}
+  mooncakes/moonbit-community/liquid-moonbit: {}
+  mooncakes/moonbit-community/lisp_interpreter: {}
+  mooncakes/moonbit-community/lossless_syntax_trees: {}
+  mooncakes/moonbit-community/moon_cosmic: {}
+  mooncakes/moonbit-community/moon_dagre: {}
+  mooncakes/moonbit-community/moon_rapier:
+    overrides:
+      - match:
+          backends:
+            - native
+            - new-native
+        test:
+          timeout_seconds: 3600
+  mooncakes/moonbit-community/moon_skrifa: {}
+  mooncakes/moonbit-community/moon_swash: {}
+  mooncakes/moonbit-community/moonbee:
+    matrix:
+      exclude:
+        - backend: wasm
+        - backend: wasm-gc
+        - backend: js
+  mooncakes/moonbit-community/moonbit-scheme-r6rs: {}
+  mooncakes/moonbit-community/moondsa: {}
+  mooncakes/moonbit-community/msgpack: {}
+  mooncakes/moonbit-community/murmur3: {}
+  mooncakes/moonbit-community/nameparser: {}
+  mooncakes/moonbit-community/path.mbt: {}
+  mooncakes/moonbit-community/pem.mbt: {}
+  mooncakes/moonbit-community/propagator: {}
+  mooncakes/moonbit-community/ptmap: {}
+  mooncakes/moonbit-community/pug-mbt: {}
+  mooncakes/moonbit-community/qrc: {}
+  mooncakes/moonbit-community/quickxorhash: {}
+  mooncakes/moonbit-community/ryu.mbt: {}
+  mooncakes/moonbit-community/simple_parserc: {}
+  mooncakes/moonbit-community/splice: {}
+  mooncakes/moonbit-community/starter: {}
+  mooncakes/moonbit-community/state: {}
+  mooncakes/moonbit-community/sudoku: {}
+  mooncakes/moonbit-community/tar: {}
+  mooncakes/moonbit-community/text.mbt: {}
+  mooncakes/moonbit-community/toml-parser: {}
+  mooncakes/moonbit-community/trie: {}
+  mooncakes/moonbit-community/unicodeUtil: {}
+  mooncakes/moonbit-community/unicode_data: {}
+  mooncakes/moonbit-community/unicodewidth.mbt: {}
+  mooncakes/moonbit-community/unmarshal.mbt: {}
+  mooncakes/moonbit-community/uri: {}
+  mooncakes/moonbit-community/uuidm: {}
+  mooncakes/moonbit-community/zipc: {}
+  mooncakes/moonbitlang/parser:
+    resource_intensive: true
+    matrix:
+      exclude:
+        - os: windows-x64
+    test:
+      env:
+        NODE_OPTIONS: --max-old-space-size=4096

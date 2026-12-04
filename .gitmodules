@@ -28,3 +28,225 @@
 [submodule "mooncakes/moonbit-community/harfbuzz.mbt"]
 	path = mooncakes/moonbit-community/harfbuzz.mbt
 	url = https://github.com/moonbit-community/harfbuzz.mbt
+[submodule "mooncakes/moonbit-community/Algorithms-Moonbit"]
+	path = mooncakes/moonbit-community/Algorithms-Moonbit
+	url = https://github.com/moonbit-community/Algorithms-Moonbit
+[submodule "mooncakes/moonbit-community/ArgParser"]
+	path = mooncakes/moonbit-community/ArgParser
+	url = https://github.com/moonbit-community/ArgParser
+[submodule "mooncakes/moonbit-community/GB18030"]
+	path = mooncakes/moonbit-community/GB18030
+	url = https://github.com/moonbit-community/GB18030
+[submodule "mooncakes/moonbit-community/ImmutableMultiset"]
+	path = mooncakes/moonbit-community/ImmutableMultiset
+	url = https://github.com/moonbit-community/ImmutableMultiset
+[submodule "mooncakes/moonbit-community/IndexMap"]
+	path = mooncakes/moonbit-community/IndexMap
+	url = https://github.com/moonbit-community/IndexMap
+[submodule "mooncakes/moonbit-community/IndexSet"]
+	path = mooncakes/moonbit-community/IndexSet
+	url = https://github.com/moonbit-community/IndexSet
+[submodule "mooncakes/moonbit-community/MoonbitBSON"]
+	path = mooncakes/moonbit-community/MoonbitBSON
+	url = https://github.com/moonbit-community/MoonbitBSON
+[submodule "mooncakes/moonbit-community/Multiset"]
+	path = mooncakes/moonbit-community/Multiset
+	url = https://github.com/moonbit-community/Multiset
+[submodule "mooncakes/moonbit-community/NyaCSV"]
+	path = mooncakes/moonbit-community/NyaCSV
+	url = https://github.com/moonbit-community/NyaCSV
+[submodule "mooncakes/moonbit-community/NyaNBT"]
+	path = mooncakes/moonbit-community/NyaNBT
+	url = https://github.com/moonbit-community/NyaNBT
+[submodule "mooncakes/moonbit-community/NyaSearch"]
+	path = mooncakes/moonbit-community/NyaSearch
+	url = https://github.com/moonbit-community/NyaSearch
+[submodule "mooncakes/moonbit-community/Simplex_Noise"]
+	path = mooncakes/moonbit-community/Simplex_Noise
+	url = https://github.com/moonbit-community/Simplex_Noise
+[submodule "mooncakes/moonbit-community/UnificationTable"]
+	path = mooncakes/moonbit-community/UnificationTable
+	url = https://github.com/moonbit-community/UnificationTable
+[submodule "mooncakes/moonbit-community/XMLParser"]
+	path = mooncakes/moonbit-community/XMLParser
+	url = https://github.com/moonbit-community/XMLParser
+[submodule "mooncakes/moonbit-community/bitset"]
+	path = mooncakes/moonbit-community/bitset
+	url = https://github.com/moonbit-community/bitset
+[submodule "mooncakes/moonbit-community/case_conv"]
+	path = mooncakes/moonbit-community/case_conv
+	url = https://github.com/moonbit-community/case_conv
+[submodule "mooncakes/moonbit-community/coreutils"]
+	path = mooncakes/moonbit-community/coreutils
+	url = https://github.com/moonbit-community/coreutils
+[submodule "mooncakes/moonbit-community/dot"]
+	path = mooncakes/moonbit-community/dot
+	url = https://github.com/moonbit-community/dot
+[submodule "mooncakes/moonbit-community/easing"]
+	path = mooncakes/moonbit-community/easing
+	url = https://github.com/moonbit-community/easing
+[submodule "mooncakes/moonbit-community/either"]
+	path = mooncakes/moonbit-community/either
+	url = https://github.com/moonbit-community/either
+[submodule "mooncakes/moonbit-community/elk"]
+	path = mooncakes/moonbit-community/elk
+	url = https://github.com/moonbit-community/elk
+[submodule "mooncakes/moonbit-community/err_marker"]
+	path = mooncakes/moonbit-community/err_marker
+	url = https://github.com/moonbit-community/err_marker
+[submodule "mooncakes/moonbit-community/find_cluster_break"]
+	path = mooncakes/moonbit-community/find_cluster_break
+	url = https://github.com/moonbit-community/find_cluster_break
+[submodule "mooncakes/moonbit-community/frontmatter.mbt"]
+	path = mooncakes/moonbit-community/frontmatter.mbt
+	url = https://github.com/moonbit-community/frontmatter.mbt
+[submodule "mooncakes/moonbit-community/fuzzyscore.mbt"]
+	path = mooncakes/moonbit-community/fuzzyscore.mbt
+	url = https://github.com/moonbit-community/fuzzyscore.mbt
+[submodule "mooncakes/moonbit-community/hashbrown"]
+	path = mooncakes/moonbit-community/hashbrown
+	url = https://github.com/moonbit-community/hashbrown
+[submodule "mooncakes/moonbit-community/http_router"]
+	path = mooncakes/moonbit-community/http_router
+	url = https://github.com/moonbit-community/http_router
+[submodule "mooncakes/moonbit-community/immut_BitVector"]
+	path = mooncakes/moonbit-community/immut_BitVector
+	url = https://github.com/moonbit-community/immut_BitVector
+[submodule "mooncakes/moonbit-community/immut_deque"]
+	path = mooncakes/moonbit-community/immut_deque
+	url = https://github.com/moonbit-community/immut_deque
+[submodule "mooncakes/moonbit-community/intmap"]
+	path = mooncakes/moonbit-community/intmap
+	url = https://github.com/moonbit-community/intmap
+[submodule "mooncakes/moonbit-community/ipaddr"]
+	path = mooncakes/moonbit-community/ipaddr
+	url = https://github.com/moonbit-community/ipaddr
+[submodule "mooncakes/moonbit-community/json"]
+	path = mooncakes/moonbit-community/json
+	url = https://github.com/moonbit-community/json
+[submodule "mooncakes/moonbit-community/json_deriving"]
+	path = mooncakes/moonbit-community/json_deriving
+	url = https://github.com/moonbit-community/json_deriving
+[submodule "mooncakes/moonbit-community/jsondiff"]
+	path = mooncakes/moonbit-community/jsondiff
+	url = https://github.com/moonbit-community/jsondiff
+[submodule "mooncakes/moonbit-community/kdtree"]
+	path = mooncakes/moonbit-community/kdtree
+	url = https://github.com/moonbit-community/kdtree
+[submodule "mooncakes/moonbit-community/liquid-moonbit"]
+	path = mooncakes/moonbit-community/liquid-moonbit
+	url = https://github.com/moonbit-community/liquid-moonbit
+[submodule "mooncakes/moonbit-community/lisp_interpreter"]
+	path = mooncakes/moonbit-community/lisp_interpreter
+	url = https://github.com/moonbit-community/lisp_interpreter
+[submodule "mooncakes/moonbit-community/lossless_syntax_trees"]
+	path = mooncakes/moonbit-community/lossless_syntax_trees
+	url = https://github.com/moonbit-community/lossless_syntax_trees
+[submodule "mooncakes/moonbit-community/moon_cosmic"]
+	path = mooncakes/moonbit-community/moon_cosmic
+	url = https://github.com/moonbit-community/moon_cosmic
+[submodule "mooncakes/moonbit-community/moon_dagre"]
+	path = mooncakes/moonbit-community/moon_dagre
+	url = https://github.com/moonbit-community/moon_dagre
+[submodule "mooncakes/moonbit-community/moon_rapier"]
+	path = mooncakes/moonbit-community/moon_rapier
+	url = https://github.com/moonbit-community/moon_rapier
+[submodule "mooncakes/moonbit-community/moon_skrifa"]
+	path = mooncakes/moonbit-community/moon_skrifa
+	url = https://github.com/moonbit-community/moon_skrifa
+[submodule "mooncakes/moonbit-community/moon_swash"]
+	path = mooncakes/moonbit-community/moon_swash
+	url = https://github.com/moonbit-community/moon_swash
+[submodule "mooncakes/moonbit-community/moonbee"]
+	path = mooncakes/moonbit-community/moonbee
+	url = https://github.com/moonbit-community/moonbee
+[submodule "mooncakes/moonbit-community/moonbit-scheme-r6rs"]
+	path = mooncakes/moonbit-community/moonbit-scheme-r6rs
+	url = https://github.com/moonbit-community/moonbit-scheme-r6rs
+[submodule "mooncakes/moonbit-community/moondsa"]
+	path = mooncakes/moonbit-community/moondsa
+	url = https://github.com/moonbit-community/moondsa
+[submodule "mooncakes/moonbit-community/msgpack"]
+	path = mooncakes/moonbit-community/msgpack
+	url = https://github.com/moonbit-community/msgpack
+[submodule "mooncakes/moonbit-community/murmur3"]
+	path = mooncakes/moonbit-community/murmur3
+	url = https://github.com/moonbit-community/murmur3
+[submodule "mooncakes/moonbit-community/nameparser"]
+	path = mooncakes/moonbit-community/nameparser
+	url = https://github.com/moonbit-community/nameparser
+[submodule "mooncakes/moonbit-community/path.mbt"]
+	path = mooncakes/moonbit-community/path.mbt
+	url = https://github.com/moonbit-community/path.mbt
+[submodule "mooncakes/moonbit-community/pem.mbt"]
+	path = mooncakes/moonbit-community/pem.mbt
+	url = https://github.com/moonbit-community/pem.mbt
+[submodule "mooncakes/moonbit-community/propagator"]
+	path = mooncakes/moonbit-community/propagator
+	url = https://github.com/moonbit-community/propagator
+[submodule "mooncakes/moonbit-community/ptmap"]
+	path = mooncakes/moonbit-community/ptmap
+	url = https://github.com/moonbit-community/ptmap
+[submodule "mooncakes/moonbit-community/pug-mbt"]
+	path = mooncakes/moonbit-community/pug-mbt
+	url = https://github.com/moonbit-community/pug-mbt
+[submodule "mooncakes/moonbit-community/qrc"]
+	path = mooncakes/moonbit-community/qrc
+	url = https://github.com/moonbit-community/qrc
+[submodule "mooncakes/moonbit-community/quickxorhash"]
+	path = mooncakes/moonbit-community/quickxorhash
+	url = https://github.com/moonbit-community/quickxorhash
+[submodule "mooncakes/moonbit-community/ryu.mbt"]
+	path = mooncakes/moonbit-community/ryu.mbt
+	url = https://github.com/moonbit-community/ryu.mbt
+[submodule "mooncakes/moonbit-community/simple_parserc"]
+	path = mooncakes/moonbit-community/simple_parserc
+	url = https://github.com/moonbit-community/simple_parserc
+[submodule "mooncakes/moonbit-community/splice"]
+	path = mooncakes/moonbit-community/splice
+	url = https://github.com/moonbit-community/splice
+[submodule "mooncakes/moonbit-community/starter"]
+	path = mooncakes/moonbit-community/starter
+	url = https://github.com/moonbit-community/starter
+[submodule "mooncakes/moonbit-community/state"]
+	path = mooncakes/moonbit-community/state
+	url = https://github.com/moonbit-community/state
+[submodule "mooncakes/moonbit-community/sudoku"]
+	path = mooncakes/moonbit-community/sudoku
+	url = https://github.com/moonbit-community/sudoku
+[submodule "mooncakes/moonbit-community/tar"]
+	path = mooncakes/moonbit-community/tar
+	url = https://github.com/moonbit-community/tar
+[submodule "mooncakes/moonbit-community/text.mbt"]
+	path = mooncakes/moonbit-community/text.mbt
+	url = https://github.com/moonbit-community/text.mbt
+[submodule "mooncakes/moonbit-community/toml-parser"]
+	path = mooncakes/moonbit-community/toml-parser
+	url = https://github.com/moonbit-community/toml-parser
+[submodule "mooncakes/moonbit-community/trie"]
+	path = mooncakes/moonbit-community/trie
+	url = https://github.com/moonbit-community/trie
+[submodule "mooncakes/moonbit-community/unicodeUtil"]
+	path = mooncakes/moonbit-community/unicodeUtil
+	url = https://github.com/moonbit-community/unicodeUtil
+[submodule "mooncakes/moonbit-community/unicode_data"]
+	path = mooncakes/moonbit-community/unicode_data
+	url = https://github.com/moonbit-community/unicode_data
+[submodule "mooncakes/moonbit-community/unicodewidth.mbt"]
+	path = mooncakes/moonbit-community/unicodewidth.mbt
+	url = https://github.com/moonbit-community/unicodewidth.mbt
+[submodule "mooncakes/moonbit-community/unmarshal.mbt"]
+	path = mooncakes/moonbit-community/unmarshal.mbt
+	url = https://github.com/moonbit-community/unmarshal.mbt
+[submodule "mooncakes/moonbit-community/uri"]
+	path = mooncakes/moonbit-community/uri
+	url = https://github.com/moonbit-community/uri
+[submodule "mooncakes/moonbit-community/uuidm"]
+	path = mooncakes/moonbit-community/uuidm
+	url = https://github.com/moonbit-community/uuidm
+[submodule "mooncakes/moonbit-community/zipc"]
+	path = mooncakes/moonbit-community/zipc
+	url = https://github.com/moonbit-community/zipc
+[submodule "mooncakes/moonbitlang/parser"]
+	path = mooncakes/moonbitlang/parser
+	url = https://github.com/moonbitlang/parser

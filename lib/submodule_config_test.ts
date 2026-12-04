@@ -303,21 +303,28 @@ test('resources config runs both native modes on linux and macos', async () => {
     macosNewNativeTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === '1'),
     true,
   );
-  assertEquals(
-    [...linuxNewNativeTasks, ...macosNewNativeTasks].every(
-      (task) =>
-        JSON.stringify(
-          expandCommand(task.test, {
-            backend: task.backend,
-            os: task.os,
-            submodule: task.submodule_path,
-            module: task.module_path,
-            working_directory: task.test.working_directory,
-          }),
-        ) === JSON.stringify(['moon', 'test', '--target', 'native']),
-    ),
-    true,
-  );
+  const nativeTasks = [...linuxNativeTasks, ...macosNativeTasks];
+  for (const task of [...linuxNewNativeTasks, ...macosNewNativeTasks]) {
+    const nativeTask = nativeTasks.find(
+      (candidate) =>
+        candidate.os === task.os &&
+        candidate.submodule_path === task.submodule_path &&
+        candidate.module_path === task.module_path,
+    );
+    if (!nativeTask) throw new Error(`No native test for ${task.submodule_path}/${task.module_path} on ${task.os}`);
+
+    const context = {
+      os: task.os,
+      submodule: task.submodule_path,
+      module: task.module_path,
+      working_directory: task.test.working_directory,
+    };
+    assertEquals(task.test.working_directory, nativeTask.test.working_directory);
+    assertEquals(
+      expandCommand(task.test, { ...context, backend: task.backend }),
+      expandCommand(nativeTask.test, { ...context, backend: nativeTask.backend }),
+    );
+  }
   assertEquals(
     windowsTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === undefined),
     true,
