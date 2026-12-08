@@ -198,9 +198,10 @@ function ExpandedRows({ row }: { row: RowData }) {
             <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left; width: 90px;">Backend</th>
             <th style="padding: 6px; border: 1px solid #cbd5e1;">Current</th>
             <th style="padding: 6px; border: 1px solid #cbd5e1;">Previous</th>
-            <th style="padding: 6px; border: 1px solid #cbd5e1; width: 76px;">Reg.</th>
-            <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Commit</th>
-            <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Elapsed</th>
+            <th style="padding: 6px; border: 1px solid #cbd5e1; width: 96px;">Regression</th>
+            <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Current SHA</th>
+            <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Previous SHA</th>
+            <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left; width: 80px;">Elapsed</th>
             <th style="padding: 6px; border: 1px solid #cbd5e1; text-align: left;">Reason</th>
           </tr>
         </thead>
@@ -214,7 +215,6 @@ function ExpandedRows({ row }: { row: RowData }) {
               const previousStatus = cell?.previousStatus ?? 'missing';
               const reason = current?.reason ?? '';
               const elapsed = current?.elapsed === undefined ? '-' : `${current.elapsed}s`;
-              const commit = `${shortCommit(current?.commit_sha)} / ${shortCommit(previous?.commit_sha)}`;
 
               return html`
                 <tr>
@@ -235,10 +235,17 @@ function ExpandedRows({ row }: { row: RowData }) {
                     record="${previous}"
                     period="previous"
                   />
-                  <td style="padding: 6px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700;">
+                  <td
+                    style="padding: 6px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #dc2626;"
+                  >
                     ${cell?.regression ? 'R' : ''}
                   </td>
-                  <td style="padding: 6px; border: 1px solid #cbd5e1; font-family: monospace;">${commit}</td>
+                  <td style="padding: 6px; border: 1px solid #cbd5e1; font-family: monospace;">
+                    ${shortCommit(current?.commit_sha)}
+                  </td>
+                  <td style="padding: 6px; border: 1px solid #cbd5e1; font-family: monospace;">
+                    ${shortCommit(previous?.commit_sha)}
+                  </td>
                   <td style="padding: 6px; border: 1px solid #cbd5e1; font-family: monospace;">${elapsed}</td>
                   <td style="padding: 6px; border: 1px solid #cbd5e1; color: #334155;">${reason}</td>
                 </tr>
@@ -371,7 +378,7 @@ ${toolchain}</pre>
             <th style="padding: 8px; border: 1px solid #cbd5e1; text-align: left; width: 260px;">Submodule</th>
             <th style="padding: 8px; border: 1px solid #cbd5e1; text-align: left; width: 160px;">Module</th>
             ${DASHBOARD_OSES.map((os) => html` <th style="padding: 8px; border: 1px solid #cbd5e1;">${os}</th> `)}
-            <th style="padding: 8px; border: 1px solid #cbd5e1; width: 82px;">Reg.</th>
+            <th style="padding: 8px; border: 1px solid #cbd5e1; width: 96px;">Regression</th>
             <th style="padding: 8px; border: 1px solid #cbd5e1; width: 82px;">Overall</th>
             <th style="padding: 8px; border: 1px solid #cbd5e1; width: 84px;">Details</th>
           </tr>
