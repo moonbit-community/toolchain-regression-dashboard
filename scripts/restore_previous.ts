@@ -1,5 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { DASHBOARD_OSES, emptyDashboardData, regressionRowKeys, rowKey } from '../lib/dashboard_data.ts';
+import {
+  DASHBOARD_OSES,
+  publishedResults,
+  emptyDashboardData,
+  regressionRowKeys,
+  rowKey,
+} from '../lib/dashboard_data.ts';
 import type { ToolchainOS, ToolchainResultRecord } from '../lib/toolchain_types.ts';
 
 type Period = 'current' | 'previous';
@@ -50,7 +56,7 @@ async function fetchPublishedJsonl(
     period,
     os,
     values,
-    results: values.slice(1) as ToolchainResultRecord[],
+    results: publishedResults(values),
   };
 }
 

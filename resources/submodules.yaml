@@ -12,10 +12,6 @@ defaults:
       - wasm-gc
       - js
       - native
-      - new-native
-    exclude:
-      - os: windows-x64
-        backend: new-native
 
   test:
     argv:
@@ -24,22 +20,6 @@ defaults:
       - --target
       - '{backend}'
     timeout_seconds: 1200
-
-  overrides:
-    - match:
-        os:
-          - macos-arm64
-          - linux-x64
-        backends:
-          - new-native
-      test:
-        argv:
-          - moon
-          - test
-          - --target
-          - native
-      env:
-        MOONBIT_NEW_NATIVE: '1'
 
 submodules:
   mooncakes/moonbit-community/html5-mbt: {}
@@ -86,25 +66,10 @@ submodules:
           os:
             - linux-x64
             - macos-arm64
-          backends:
-            - wasm
-            - wasm-gc
-            - js
-            - native
         test:
           shell: >-
             if [ ! -d resource ]; then sh scripts/init.sh; fi && moon test --target {backend} && moon test --release
             --target {backend}
-      - match:
-          os:
-            - linux-x64
-            - macos-arm64
-          backends:
-            - new-native
-        test:
-          shell: >-
-            if [ ! -d resource ]; then sh scripts/init.sh; fi && moon test --target native && moon test --release
-            --target native
       - match:
           os:
             - windows-x64
@@ -132,7 +97,6 @@ submodules:
       - match:
           backends:
             - native
-            - new-native
         test:
           shell: >-
             moon test --target native && for i in tests/*.sh; do echo "$i"; bash "$i" || exit; done
@@ -169,7 +133,6 @@ submodules:
       - match:
           backends:
             - native
-            - new-native
         test:
           timeout_seconds: 3600
   mooncakes/moonbit-community/moon_skrifa: {}

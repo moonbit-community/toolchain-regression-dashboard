@@ -9,21 +9,10 @@ schema_version: 1
 defaults:
   matrix:
     os: [linux-x64, macos-arm64, windows-x64]
-    backends: [wasm, wasm-gc, js, native, new-native]
-    exclude:
-      - os: windows-x64
-        backend: new-native
+    backends: [wasm, wasm-gc, js, native]
   test:
     argv: [moon, test, --target, '{backend}']
     timeout_seconds: 1200
-  overrides:
-    - match:
-        os: [linux-x64, macos-arm64]
-        backends: [new-native]
-      test:
-        argv: [moon, test, --target, native]
-      env:
-        MOONBIT_NEW_NATIVE: '1'
 
 submodules:
   deps/parser:
@@ -103,16 +92,6 @@ Overrides may be set at defaults, submodule, or module level. Defaults overrides
 overrides and module overrides. Multiple matching overrides apply in file order within each level.
 
 ```yaml
-defaults:
-  overrides:
-    - match:
-        os: [linux-x64, macos-arm64]
-        backends: [new-native]
-      test:
-        argv: [moon, test, --target, native]
-      env:
-        MOONBIT_NEW_NATIVE: '1'
-
 submodules:
   deps/parser:
     overrides:
@@ -128,9 +107,6 @@ submodules:
 
 Override `env` values are merged into the effective command environment. A `test.env` on the command can still override
 the same key.
-
-The default `new-native` backend is a reporting name for the native target run with `MOONBIT_NEW_NATIVE=1`. Its command
-override keeps the MoonBit target as `native`.
 
 ## Templates
 

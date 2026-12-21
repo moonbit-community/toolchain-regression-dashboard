@@ -236,7 +236,7 @@ defaults:
         os: [linux-x64, macos-arm64]
         backends: [native]
       env:
-        MOONBIT_NEW_NATIVE: "1"
+        NATIVE_ONLY: "1"
 submodules:
   deps/parser:
     overrides:
@@ -255,12 +255,12 @@ submodules:
     const windowsTasks = expandSubmodulesConfig(config, 'windows-x64');
 
     assertEquals(linuxTasks.find((task) => task.backend === 'native')?.test.env, {
-      MOONBIT_NEW_NATIVE: '1',
+      NATIVE_ONLY: '1',
       PROJECT: 'parser',
       BASE: '1',
     });
     assertEquals(macosTasks.find((task) => task.backend === 'native')?.test.env, {
-      MOONBIT_NEW_NATIVE: '1',
+      NATIVE_ONLY: '1',
       BASE: '1',
     });
     assertEquals(windowsTasks.find((task) => task.backend === 'native')?.test.env, { BASE: '1' });
@@ -270,81 +270,13 @@ submodules:
   }
 });
 
-test('resources config runs both native modes on linux and macos', async () => {
+test('resources config includes all supported backends on each platform', async () => {
   const configPath = fileURLToPath(new URL('../resources/submodules.yaml', import.meta.url));
   const config = await loadSubmodulesConfig(configPath);
-  const linuxTasks = expandSubmodulesConfig(config, 'linux-x64');
-  const macosTasks = expandSubmodulesConfig(config, 'macos-arm64');
-  const windowsTasks = expandSubmodulesConfig(config, 'windows-x64');
-  const windowsTasksWithExcluded = expandSubmodulesConfig(config, 'windows-x64', { includeExcluded: true });
-
-  const linuxNativeTasks = linuxTasks.filter((task) => task.backend === 'native');
-  const macosNativeTasks = macosTasks.filter((task) => task.backend === 'native');
-  const linuxNewNativeTasks = linuxTasks.filter((task) => String(task.backend) === 'new-native');
-  const macosNewNativeTasks = macosTasks.filter((task) => String(task.backend) === 'new-native');
-
-  assertEquals(linuxNativeTasks.length > 0, true);
-  assertEquals(macosNativeTasks.length > 0, true);
-  assertEquals(linuxNewNativeTasks.length, linuxNativeTasks.length);
-  assertEquals(macosNewNativeTasks.length, macosNativeTasks.length);
-  assertEquals(
-    linuxNativeTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === undefined),
-    true,
-  );
-  assertEquals(
-    macosNativeTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === undefined),
-    true,
-  );
-  assertEquals(
-    linuxNewNativeTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === '1'),
-    true,
-  );
-  assertEquals(
-    macosNewNativeTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === '1'),
-    true,
-  );
-  const nativeTasks = [...linuxNativeTasks, ...macosNativeTasks];
-  for (const task of [...linuxNewNativeTasks, ...macosNewNativeTasks]) {
-    const nativeTask = nativeTasks.find(
-      (candidate) =>
-        candidate.os === task.os &&
-        candidate.submodule_path === task.submodule_path &&
-        candidate.module_path === task.module_path,
-    );
-    if (!nativeTask) throw new Error(`No native test for ${task.submodule_path}/${task.module_path} on ${task.os}`);
-
-    const context = {
-      os: task.os,
-      submodule: task.submodule_path,
-      module: task.module_path,
-      working_directory: task.test.working_directory,
-    };
-    assertEquals(task.test.working_directory, nativeTask.test.working_directory);
-    assertEquals(
-      expandCommand(task.test, { ...context, backend: task.backend }),
-      expandCommand(nativeTask.test, { ...context, backend: nativeTask.backend }),
-    );
+  for (const os of ['linux-x64', 'macos-arm64', 'windows-x64'] as const) {
+    const tasks = expandSubmodulesConfig(config, os);
+    assertEquals([...new Set(tasks.map((task) => task.backend))].sort(), ['js', 'native', 'wasm', 'wasm-gc']);
   }
-  assertEquals(
-    windowsTasks.every((task) => task.test.env.MOONBIT_NEW_NATIVE === undefined),
-    true,
-  );
-  assertEquals(
-    windowsTasks.every((task) => String(task.backend) !== 'new-native'),
-    true,
-  );
-  assertEquals(
-    windowsTasksWithExcluded
-      .filter((task) => String(task.backend) === 'new-native')
-      .every((task) => task.excluded === true),
-    true,
-  );
-  assertEquals(
-    [...linuxTasks, ...macosTasks]
-      .filter((task) => task.backend !== 'native' && String(task.backend) !== 'new-native')
-      .every((task) => task.test.env.MOONBIT_NEW_NATIVE === undefined),
-    true,
-  );
 });
 
 test('expandSubmodulesConfig applies module matrix, exclude, env merge, and ordered overrides', () => {

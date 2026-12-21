@@ -8,6 +8,7 @@ import {
   DASHBOARD_BACKENDS,
   DASHBOARD_OSES,
   DashboardData,
+  publishedResults,
   emptyDashboardData,
   Filter,
   filterRows,
@@ -49,7 +50,7 @@ async function readJsonl(
     .map((line) => JSON.parse(line));
   return {
     metadata: (values[0] as ToolchainMetadata | undefined) ?? null,
-    results: values.slice(1) as ToolchainResultRecord[],
+    results: publishedResults(values),
   };
 }
 

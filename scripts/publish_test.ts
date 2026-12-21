@@ -63,7 +63,11 @@ test('restore preserves regressed baselines and advances healthy rows with their
     working_directory: '.',
     stdout_path: `data/toolchain/${period}/linux-x64/logs/${name}.stdout.log`,
   });
-  const current = [record('regressed', 'Error', 'current'), record('healthy', 'Pass', 'current')];
+  const current = [
+    record('regressed', 'Error', 'current'),
+    record('healthy', 'Pass', 'current'),
+    { ...record('legacy', 'Pass', 'current'), backend: 'retired' },
+  ];
   current[1].stdout_path = current[1].stdout_path!.replaceAll('/', '\\');
   const previous = [record('regressed', 'Pass', 'previous'), record('healthy', 'Error', 'previous')];
   const urls = new Map<string, string>([

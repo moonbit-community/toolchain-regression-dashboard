@@ -31,8 +31,7 @@
                   "wasm",
                   "wasm-gc",
                   "js",
-                  "native",
-                  "new-native"
+                  "native"
                 ]
               }
             },
@@ -55,8 +54,7 @@
                       "wasm",
                       "wasm-gc",
                       "js",
-                      "native",
-                      "new-native"
+                      "native"
                     ]
                   }
                 },
@@ -125,8 +123,7 @@
                         "wasm",
                         "wasm-gc",
                         "js",
-                        "native",
-                        "new-native"
+                        "native"
                       ]
                     }
                   }
@@ -234,8 +231,7 @@
                           "wasm",
                           "wasm-gc",
                           "js",
-                          "native",
-                          "new-native"
+                          "native"
                         ]
                       }
                     },
@@ -258,8 +254,7 @@
                               "wasm",
                               "wasm-gc",
                               "js",
-                              "native",
-                              "new-native"
+                              "native"
                             ]
                           }
                         },
@@ -328,8 +323,7 @@
                                 "wasm",
                                 "wasm-gc",
                                 "js",
-                                "native",
-                                "new-native"
+                                "native"
                               ]
                             }
                           }
@@ -415,8 +409,7 @@
                     "wasm",
                     "wasm-gc",
                     "js",
-                    "native",
-                    "new-native"
+                    "native"
                   ]
                 }
               },
@@ -439,8 +432,7 @@
                         "wasm",
                         "wasm-gc",
                         "js",
-                        "native",
-                        "new-native"
+                        "native"
                       ]
                     }
                   },
@@ -509,8 +501,7 @@
                           "wasm",
                           "wasm-gc",
                           "js",
-                          "native",
-                          "new-native"
+                          "native"
                         ]
                       }
                     }

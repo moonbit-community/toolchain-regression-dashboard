@@ -2,7 +2,7 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { dirname } from 'node:path';
 import { join } from 'node:path';
-import { DASHBOARD_OSES, emptyDashboardData } from '../lib/dashboard_data.ts';
+import { DASHBOARD_OSES, publishedResults, emptyDashboardData } from '../lib/dashboard_data.ts';
 import { renderDashboardStatusSvg, summarizeDashboardStatus } from '../lib/dashboard_status.ts';
 import type { ToolchainMetadata, ToolchainOS, ToolchainResultRecord } from '../lib/toolchain_types.ts';
 
@@ -42,7 +42,7 @@ async function readCurrentJsonl(
 
   return {
     metadata: (values[0] as ToolchainMetadata | undefined) ?? null,
-    results: values.slice(1) as ToolchainResultRecord[],
+    results: publishedResults(values),
   };
 }
 
