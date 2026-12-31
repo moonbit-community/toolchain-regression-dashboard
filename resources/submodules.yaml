@@ -53,12 +53,7 @@ submodules:
   mooncakes/moonbit-community/NyaCSV: {}
   mooncakes/moonbit-community/NyaNBT: {}
   mooncakes/moonbit-community/NyaSearch: {}
-  mooncakes/moonbit-community/Simplex_Noise:
-    matrix:
-      exclude:
-        - backend: wasm
-        - backend: wasm-gc
-        - backend: js
+  mooncakes/moonbit-community/Simplex_Noise: {}
   mooncakes/moonbit-community/UnificationTable: {}
   mooncakes/moonbit-community/XMLParser:
     overrides:

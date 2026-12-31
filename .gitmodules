@@ -63,7 +63,7 @@
 	url = https://github.com/moonbit-community/NyaSearch
 [submodule "mooncakes/moonbit-community/Simplex_Noise"]
 	path = mooncakes/moonbit-community/Simplex_Noise
-	url = https://github.com/moonbit-community/Simplex_Noise
+	url = https://github.com/moonbit-community/SimplexNoise.git
 [submodule "mooncakes/moonbit-community/UnificationTable"]
 	path = mooncakes/moonbit-community/UnificationTable
 	url = https://github.com/moonbit-community/UnificationTable
